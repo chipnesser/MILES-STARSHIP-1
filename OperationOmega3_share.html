@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operation Omega 3</title>
+  <style>
+:root {
+  --bg: #fdfdf8;
+  --ink: #b98a16;
+  --cream: #ffffff;
+  --sand: #b98a16;
+  --gold: #d4a11e;
+  --burnt: #111111;
+  --orange: #111111;
+  --kelly: #145a32;
+  --cobalt: #111111;
+  --rust: #111111;
+  --brown: #111111;
+  --panel: rgba(255, 255, 255, 0.98);
+  --panel-strong: rgba(255, 255, 255, 1);
+  --panel-soft: rgba(246, 255, 246, 0.98);
+  --border: rgba(20, 90, 50, 0.66);
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top, rgba(20, 90, 50, 0.08), transparent 28%),
+    radial-gradient(circle at 12% 22%, rgba(212, 161, 30, 0.12), transparent 20%),
+    linear-gradient(180deg, #ffffff 0%, #f6fff6 48%, #ffffff 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(90deg, transparent 0, transparent 48%, rgba(20, 90, 50, 0.16) 50%, transparent 52%, transparent 100%),
+    linear-gradient(0deg, transparent 0, transparent 48%, rgba(212, 161, 30, 0.12) 50%, transparent 52%, transparent 100%);
+  background-size: 120px 120px;
+}
+
+.app-shell {
+  width: min(1220px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.4rem 0 3rem;
+}
+
+.narration-panel,
+.hero-panel,
+.voyage-panel,
+.map-panel,
+.station-panel,
+.status-panel,
+.actions-panel,
+.log-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 22%),
+    var(--panel);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.narration-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.narration-panel strong {
+  display: block;
+  color: var(--brown);
+  font-family: "Eurostile", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow,
+.label,
+.telemetry-note,
+.resource-foot span,
+.section-heading p,
+.mode-note,
+.progress-goals span {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--sand);
+}
+
+h1,
+h2,
+.value,
+.mode-btn,
+.action-btn strong,
+.combat-btn strong,
+.restart-btn,
+.scene-meta strong,
+.system-chip strong,
+.progress-copy strong {
+  font-family: "Eurostile", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+}
+
+h1 {
+  margin: 0.35rem 0 0.95rem;
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  line-height: 0.9;
+  color: var(--cream);
+  text-shadow: 0 0 16px rgba(212, 161, 30, 0.18);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  color: var(--cream);
+}
+
+.intro {
+  max-width: 44rem;
+  margin: 0;
+  line-height: 1.7;
+  color: var(--gold);
+}
+
+.mode-panel {
+  padding: 1rem;
+  border: 2px solid rgba(20, 90, 50, 0.45);
+  border-radius: 22px;
+  background: var(--panel-soft);
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+}
+
+.campaign-summary {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.campaign-summary strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--cream);
+  font-family: "Eurostile", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+}
+
+.mode-btn,
+.action-btn,
+.combat-btn,
+.restart-btn {
+  border: 2px solid rgba(20, 90, 50, 0.55);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 255, 240, 0.94)),
+    rgba(255, 255, 255, 0.2);
+  color: var(--ink);
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.mode-btn {
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+}
+
+.mode-btn.active,
+.mode-btn:hover,
+.action-btn:hover,
+.combat-btn:hover,
+.restart-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(47, 99, 216, 0.72);
+  box-shadow: 0 0 0 1px rgba(20, 90, 50, 0.18), 0 14px 30px rgba(0, 0, 0, 0.14);
+}
+
+.voyage-panel {
+  padding: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.voyage-layout,
+.scene-stack,
+.command-column {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.voyage-layout {
+  grid-template-columns: 240px minmax(0, 1fr) 240px;
+  align-items: stretch;
+}
+
+.scene-stack {
+  min-width: 0;
+}
+
+.command-column {
+  align-content: center;
+}
+
+.lane-panel,
+.lane-controls {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.lane-panel {
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.lane-controls {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lane-btn,
+.target-btn {
+  padding: 0.8rem 0.9rem;
+  border: 2px solid rgba(20, 90, 50, 0.52);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.56), rgba(241, 132, 51, 0.1));
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.lane-btn.active,
+.target-btn.active {
+  border-color: rgba(47, 99, 216, 0.75);
+  box-shadow: 0 0 0 1px rgba(20, 90, 50, 0.18);
+}
+
+.scene-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+.scene-meta {
+  text-align: right;
+}
+
+.scene-meta span {
+  display: block;
+  color: var(--sand);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+}
+
+.scene-meta strong {
+  font-size: 1.15rem;
+}
+
+.scene-window {
+  position: relative;
+  min-height: 470px;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 28%, rgba(212, 161, 30, 0.26), transparent 18%),
+    radial-gradient(circle at 24% 70%, rgba(20, 90, 50, 0.2), transparent 18%),
+    radial-gradient(circle at 88% 16%, rgba(17, 17, 17, 0.14), transparent 16%),
+    radial-gradient(circle at 18% 12%, rgba(17, 17, 17, 0.12), transparent 20%),
+    linear-gradient(180deg, #ffffff 0%, #eef8ee 100%);
+  border: 2px solid rgba(20, 90, 50, 0.45);
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 25%, rgba(255, 245, 223, 0.95) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 76% 36%, rgba(255, 245, 223, 0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 42% 74%, rgba(255, 245, 223, 0.82) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 70%, rgba(255, 245, 223, 0.7) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 30% 58%, rgba(255, 245, 223, 0.65) 0 1px, transparent 1.5px);
+  background-size: 240px 240px;
+  opacity: 0.8;
+}
+
+.layer-one {
+  animation: driftA 28s linear infinite;
+}
+
+.layer-two {
+  opacity: 0.45;
+  transform: scale(1.2);
+  animation: driftB 40s linear infinite;
+}
+
+.route-line {
+  position: absolute;
+  left: 10%;
+  right: 14%;
+  top: 58%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(227, 177, 74, 0.25), rgba(242, 225, 194, 0.6));
+  box-shadow: 0 0 20px rgba(227, 177, 74, 0.18);
+}
+
+.ship,
+.outpost,
+.encounter-visual {
+  position: absolute;
+}
+
+.ship {
+  left: 12%;
+  top: 48%;
+  width: 230px;
+  height: 126px;
+  transform: translateY(-50%);
+  transition: left 420ms ease;
+  animation: shipBob 3.8s ease-in-out infinite;
+}
+
+.ship-halo {
+  position: absolute;
+  inset: 12px 34px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(47, 99, 216, 0.18), transparent 58%), radial-gradient(circle, rgba(227, 177, 74, 0.18), transparent 72%);
+}
+
+.ship-body {
+  position: absolute;
+  left: 82px;
+  top: 34px;
+  width: 88px;
+  height: 48px;
+  border-radius: 56% 56% 46% 46%;
+  background: linear-gradient(180deg, #fff7e8, #d8dee8 55%, #9f6a43 100%);
+  border: 2px solid rgba(242, 225, 194, 0.75);
+  box-shadow: inset 0 -6px 12px rgba(127, 65, 34, 0.34);
+}
+
+.ship-wing {
+  position: absolute;
+  top: 50px;
+  width: 88px;
+  height: 24px;
+  background: linear-gradient(180deg, #d9dfea, #7d8da3 58%, #6d3920);
+  border: 2px solid rgba(242, 225, 194, 0.55);
+}
+
+.ship-wing.left {
+  left: 20px;
+  clip-path: polygon(0 50%, 78% 8%, 100% 42%, 78% 92%);
+}
+
+.ship-wing.right {
+  right: 22px;
+  clip-path: polygon(22% 8%, 100% 50%, 22% 92%, 0 42%);
+}
+
+.ship-engine {
+  position: absolute;
+  left: 18px;
+  top: 56px;
+  width: 44px;
+  height: 16px;
+  border-radius: 999px 0 0 999px;
+  background: linear-gradient(90deg, rgba(255, 239, 198, 0.18), rgba(47, 99, 216, 0.72), rgba(20, 90, 50, 0.95));
+  filter: blur(0.2px);
+  animation: thruster 0.45s ease-in-out infinite alternate;
+}
+
+.ship::before {
+  content: "";
+  position: absolute;
+  left: 108px;
+  top: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 42% 42%;
+  background: linear-gradient(180deg, #f6fbff, #b9c5d8 70%, #7d8da3 100%);
+  border: 2px solid rgba(242, 225, 194, 0.72);
+}
+
+.ship::after {
+  content: "";
+  position: absolute;
+  left: 132px;
+  top: 48px;
+  width: 68px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(242, 225, 194, 0.8), rgba(227, 177, 74, 0.26));
+}
+
+.ship.upgrade-armor .ship-body {
+  box-shadow: inset 0 -6px 12px rgba(127, 65, 34, 0.34), 0 0 0 4px rgba(20, 90, 50, 0.18);
+}
+
+.ship.upgrade-sensors::before {
+  box-shadow: 0 0 0 4px rgba(47, 99, 216, 0.18);
+}
+
+.ship.upgrade-engines .ship-engine {
+  width: 58px;
+}
+
+.ship.upgrade-hab::after {
+  width: 88px;
+}
+
+.outpost {
+  right: 6%;
+  top: 51%;
+  width: 110px;
+  height: 110px;
+  transform: translateY(-50%);
+}
+
+.outpost-ring,
+.outpost-core,
+.outpost-spire {
+  position: absolute;
+}
+
+.outpost-ring {
+  inset: 12px;
+  border-radius: 50%;
+  border: 5px solid rgba(227, 177, 74, 0.85);
+  box-shadow: 0 0 30px rgba(227, 177, 74, 0.2);
+}
+
+.outpost-core {
+  inset: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff5dc, #d98d4b 65%, #7f4122 100%);
+}
+
+.outpost-spire {
+  left: 50%;
+  top: 10px;
+  width: 8px;
+  height: 90px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, rgba(242, 225, 194, 0.9), transparent);
+}
+
+.encounter-visual {
+  right: 25%;
+  top: 19%;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+}
+
+.blast-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.blast-overlay.active {
+  opacity: 1;
+}
+
+.blast-overlay.active::before,
+.blast-overlay.active::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  animation: blast 520ms ease-out forwards;
+}
+
+.blast-overlay.active::before {
+  width: 120px;
+  height: 120px;
+  left: 52%;
+  top: 34%;
+  background: radial-gradient(circle, #fff8d8 0%, #f18433 36%, rgba(47, 99, 216, 0.44) 70%, transparent 72%);
+}
+
+.blast-overlay.active::after {
+  width: 74px;
+  height: 74px;
+  left: 58%;
+  top: 42%;
+  background: radial-gradient(circle, #fffdf5 0%, #ffcf66 34%, transparent 62%);
+}
+
+.encounter-visual.calm .calm-aura,
+.encounter-visual.salvage .calm-aura {
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(227, 177, 74, 0.08), transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.encounter-visual.wormhole::before,
+.encounter-visual.wormhole::after {
+  content: "";
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  border: 8px solid rgba(241, 132, 51, 0.75);
+  transform: rotateX(62deg);
+  box-shadow: 0 0 30px rgba(241, 132, 51, 0.28);
+  animation: spin 4s linear infinite;
+}
+
+.encounter-visual.wormhole::after {
+  inset: 56px;
+  border-color: rgba(242, 225, 194, 0.7);
+  animation-direction: reverse;
+}
+
+.encounter-visual.supernova::before {
+  content: "";
+  position: absolute;
+  inset: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7e7 0%, #f3b251 32%, #f18433 62%, transparent 64%);
+  box-shadow: 0 0 48px rgba(241, 132, 51, 0.45);
+  animation: pulse 1.7s ease-in-out infinite;
+}
+
+.encounter-visual.supernova::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 225, 0.85), transparent);
+}
+
+.encounter-visual.gravity::before,
+.encounter-visual.gravity::after {
+  content: "";
+  position: absolute;
+  top: 62px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f7e8d4 0%, #c56a30 45%, #3f2418 72%);
+  box-shadow: 0 0 24px rgba(227, 177, 74, 0.24);
+}
+
+.encounter-visual.gravity::before {
+  left: 34px;
+}
+
+.encounter-visual.gravity::after {
+  right: 34px;
+}
+
+.encounter-visual.gravity .gravity-arc {
+  position: absolute;
+  inset: 42px 22px;
+  border: 3px dashed rgba(242, 225, 194, 0.45);
+  border-radius: 50%;
+  animation: spin 7s linear infinite;
+}
+
+.encounter-visual.aliens::before,
+.encounter-visual.aliens::after,
+.encounter-visual.pirates::before,
+.encounter-visual.pirates::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(180deg, #fff5dc, #d48b51 58%, #5e2f1b);
+  border: 2px solid rgba(242, 225, 194, 0.65);
+}
+
+.encounter-visual.aliens::before {
+  left: 56px;
+  top: 46px;
+  width: 110px;
+  height: 56px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  box-shadow: 0 0 32px rgba(227, 177, 74, 0.18);
+  animation: hunterDrift 2.8s ease-in-out infinite;
+}
+
+.encounter-visual.aliens::after {
+  left: 88px;
+  top: 102px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 245, 220, 0.92), rgba(47, 99, 216, 0.75) 42%, rgba(241, 132, 51, 0.6) 55%, transparent 56%);
+}
+
+.encounter-visual.pirates::before {
+  left: 42px;
+  top: 58px;
+  width: 130px;
+  height: 44px;
+  clip-path: polygon(0 56%, 38% 10%, 100% 50%, 38% 90%);
+  animation: hunterDrift 2.4s ease-in-out infinite;
+}
+
+.encounter-visual.pirates::after {
+  left: 84px;
+  top: 112px;
+  width: 68px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(20, 90, 50, 0.95), rgba(255, 245, 220, 0.95), transparent);
+}
+
+.encounter-visual.outpost::before {
+  content: "";
+  position: absolute;
+  inset: 38px;
+  border-radius: 50%;
+  border: 8px solid rgba(227, 177, 74, 0.75);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.progress-panel {
+  margin-top: 1rem;
+}
+
+.progress-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  margin-bottom: 0.55rem;
+}
+
+.progress-track {
+  height: 18px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 247, 232, 0.08);
+  border: 1px solid rgba(227, 177, 74, 0.2);
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--burnt), var(--gold), #fff1cf);
+  transition: width 320ms ease;
+}
+
+.progress-goals {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+}
+
+.status-panel {
+  padding: 1.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.map-panel {
+  padding: 1rem 1.1rem 1.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.universe-map {
+  position: relative;
+  min-height: 240px;
+  border-radius: 22px;
+  border: 2px solid rgba(201, 146, 27, 0.35);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(47, 99, 216, 0.18), transparent 12%),
+    radial-gradient(circle at 84% 28%, rgba(20, 90, 50, 0.16), transparent 13%),
+    linear-gradient(180deg, #fff8ea 0%, #efd3a0 100%);
+  overflow: hidden;
+}
+
+.map-route,
+.map-node,
+.map-ship {
+  position: absolute;
+}
+
+.map-route {
+  left: 10%;
+  top: 22%;
+  width: 74%;
+  height: 56%;
+  border: 2px dashed rgba(47, 99, 216, 0.35);
+  border-radius: 42% 58% 54% 46% / 40% 48% 52% 60%;
+}
+
+.map-node {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf8 0%, var(--gold) 52%, var(--burnt) 100%);
+  box-shadow: 0 0 0 4px rgba(20, 90, 50, 0.12);
+  transform: translate(-50%, -50%);
+}
+
+.map-label {
+  position: absolute;
+  transform: translate(-50%, 12px);
+  font-size: 0.76rem;
+  color: var(--brown);
+  white-space: nowrap;
+}
+
+.map-ship {
+  padding: 0.25rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(47, 99, 216, 0.88);
+  color: white;
+  font-size: 0.72rem;
+  transform: translate(-50%, -50%);
+}
+
+.station-panel {
+  padding: 1.3rem;
+  margin-bottom: 1.25rem;
+}
+
+.station-top,
+.station-grid,
+.station-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.station-top {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.station-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.station-card,
+.station-option {
+  border-radius: 22px;
+  padding: 1rem;
+  background: var(--panel-strong);
+  border: 1px solid rgba(227, 177, 74, 0.18);
+}
+
+.station-card strong,
+.station-option strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--cream);
+  font-family: "Eurostile", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+}
+
+.station-option p {
+  margin: 0.55rem 0 0.8rem;
+  color: #f3dcc0;
+  line-height: 1.45;
+}
+
+.station-option button {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(227, 177, 74, 0.34);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(241, 132, 51, 0.18), rgba(255, 255, 255, 0.02)),
+    rgba(255, 248, 236, 0.03);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.dashboard-top,
+.resource-grid,
+.systems-row,
+.play-area,
+.actions,
+.combat-actions {
+  display: grid;
+  gap: 1rem;
+}
+
+.dashboard-top {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.telemetry-card,
+.resource-card,
+.system-chip,
+.combat-panel {
+  border-radius: 22px;
+  padding: 1rem;
+  background: var(--panel-strong);
+  border: 2px solid rgba(201, 146, 27, 0.35);
+}
+
+.telemetry-card.warning {
+  background:
+    linear-gradient(180deg, rgba(241, 132, 51, 0.18), transparent 72%),
+    var(--panel-strong);
+}
+
+.value {
+  margin: 0.15rem 0 0.3rem;
+  font-size: 1.85rem;
+  color: var(--cream);
+}
+
+.resource-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.resource-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.resource-meta strong {
+  font-size: 1.35rem;
+}
+
+.bar {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 245, 223, 0.08);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  transition: width 220ms ease;
+}
+
+.fuel .fill {
+  background: linear-gradient(90deg, #7f4122, #f18433, #f2d18b);
+}
+
+.oxygen .fill {
+  background: linear-gradient(90deg, #9c5f37, #e3b14a, #fff4de);
+}
+
+.food .fill {
+  background: linear-gradient(90deg, #6e3f26, #cf7e3b, #f5d398);
+}
+
+.resource-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.systems-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.system-chip {
+  background: var(--panel-soft);
+  box-shadow: inset 0 0 0 1px rgba(20, 90, 50, 0.14);
+}
+
+.system-chip strong {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--cream);
+  font-size: 1rem;
+}
+
+.play-area {
+  grid-template-columns: 1.28fr 0.72fr;
+  gap: 1rem;
+}
+
+.actions-panel,
+.log-panel {
+  padding: 1.05rem;
+}
+
+.log-panel {
+  align-self: start;
+}
+
+.section-heading p {
+  margin: 0.4rem 0 1rem;
+  line-height: 1.5;
+}
+
+.actions,
+.combat-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.actions-special {
+  grid-template-columns: 1fr 1fr;
+}
+
+.action-btn,
+.combat-btn {
+  padding: 1rem;
+  text-align: left;
+}
+
+.action-btn strong,
+.combat-btn strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.action-btn span,
+.combat-btn span {
+  display: block;
+  color: #f3dcc0;
+  line-height: 1.45;
+  font-size: 0.92rem;
+}
+
+.action-btn:disabled,
+.combat-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.combat-panel {
+  margin-top: 0.8rem;
+}
+
+.battle-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  background: rgba(255, 245, 229, 0.72);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+}
+
+.battle-card {
+  width: min(980px, calc(100% - 2rem));
+  padding: 1.15rem;
+  border-radius: 28px;
+  border: 2px solid rgba(201, 146, 27, 0.6);
+  background: var(--panel-strong);
+  box-shadow: 0 22px 64px rgba(110, 76, 25, 0.22);
+}
+
+.battle-head,
+.battle-meta,
+.battle-targets,
+.battle-choices {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.battle-head {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 0.8rem;
+}
+
+.battle-meta {
+  text-align: right;
+}
+
+.battle-stage {
+  position: relative;
+  min-height: 280px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(201, 146, 27, 0.32);
+  background:
+    radial-gradient(circle at 18% 72%, rgba(20, 90, 50, 0.16), transparent 18%),
+    radial-gradient(circle at 78% 22%, rgba(47, 99, 216, 0.16), transparent 16%),
+    linear-gradient(180deg, #fff6e8 0%, #efcea0 100%);
+}
+
+.battle-player-ship,
+.battle-enemy,
+.battle-projectile,
+.battle-laser,
+.battle-explosion {
+  position: absolute;
+}
+
+.battle-player-ship {
+  left: 10%;
+  top: 58%;
+  width: 170px;
+  height: 54px;
+  border-radius: 60% 40% 50% 40%;
+  background: linear-gradient(180deg, #eef4ff, #aab6c8 58%, #7c5335);
+  border: 2px solid rgba(255,255,255,0.7);
+  transition: transform 240ms ease;
+}
+
+.battle-enemy {
+  right: 12%;
+  top: 32%;
+  width: 150px;
+  height: 72px;
+  border-radius: 30% 70% 58% 42%;
+  background: linear-gradient(180deg, #f6dfc4, #d48b51 56%, #69351d);
+  border: 2px solid rgba(255,255,255,0.6);
+}
+
+.battle-enemy.pirates.variant-1 {
+  clip-path: polygon(0 52%, 22% 18%, 82% 10%, 100% 48%, 78% 88%, 20% 82%);
+}
+
+.battle-enemy.pirates.variant-2 {
+  border-radius: 20% 75% 40% 70%;
+  transform: rotate(-8deg);
+}
+
+.battle-enemy.pirates.variant-3 {
+  clip-path: polygon(10% 50%, 36% 4%, 100% 26%, 92% 76%, 38% 96%);
+}
+
+.battle-enemy.aliens.variant-1 {
+  clip-path: polygon(50% 0, 100% 44%, 70% 100%, 30% 100%, 0 44%);
+}
+
+.battle-enemy.aliens.variant-2 {
+  border-radius: 50% 20% 50% 20%;
+  transform: rotate(10deg);
+}
+
+.battle-enemy.aliens.variant-3 {
+  clip-path: polygon(50% 0, 90% 20%, 100% 60%, 50% 100%, 0 60%, 10% 20%);
+}
+
+.battle-projectile {
+  left: 32%;
+  top: 56%;
+  width: 18px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff, var(--orange));
+  opacity: 0;
+}
+
+.battle-projectile::before,
+.battle-projectile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff, var(--gold));
+}
+
+.battle-projectile::before {
+  transform: translateY(-12px);
+}
+
+.battle-projectile::after {
+  transform: translateY(12px);
+}
+
+.battle-laser {
+  left: 32%;
+  top: 54%;
+  width: 44%;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(20,90,50,0.1), rgba(47,99,216,0.9), rgba(255,255,255,0.9));
+  opacity: 0;
+  transform-origin: left center;
+}
+
+.battle-explosion {
+  right: 20%;
+  top: 38%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9df 0%, #f18433 42%, rgba(47,99,216,0.4) 70%, transparent 72%);
+  opacity: 0;
+}
+
+.battle-stage.fire-torpedoes .battle-projectile {
+  animation: torpedoSpray 520ms linear forwards;
+}
+
+.battle-stage.fire-spray .battle-laser {
+  animation: laserSweep 520ms ease-out forwards;
+}
+
+.battle-stage.fire-delta .battle-player-ship {
+  animation: deltaBrace 620ms ease-out 2;
+}
+
+.battle-stage.fire-delta .battle-player-ship::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 999px;
+  border: 3px solid rgba(20, 90, 50, 0.7);
+  box-shadow: 0 0 18px rgba(20, 90, 50, 0.35);
+  animation: shieldPulse 700ms ease-out 2;
+}
+
+.battle-stage.fire-evasive .battle-player-ship {
+  animation: evasiveAlpha 820ms ease-in-out forwards;
+}
+
+.battle-stage.fire-hit .battle-explosion {
+  animation: blast 520ms ease-out forwards;
+}
+
+.battle-targets,
+.battle-choices {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0.9rem;
+}
+
+.battle-summary {
+  margin: 0.9rem 0 0;
+  color: var(--brown);
+}
+
+.hidden {
+  display: none;
+}
+
+.battle-modal.hidden {
+  display: none;
+}
+
+.restart-btn {
+  width: 100%;
+  padding: 1rem 1.1rem;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.log-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.8rem;
+  max-height: 12rem;
+  overflow: auto;
+}
+
+.log-list li {
+  line-height: 1.55;
+  color: var(--gold);
+  font-size: 0.94rem;
+}
+
+.resource-card .bar,
+.progress-track {
+  box-shadow: inset 0 0 0 1px rgba(20, 90, 50, 0.16);
+}
+
+.game-over-panel {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 248, 236, 0.78);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: 20;
+}
+
+.game-over-panel.hidden {
+  display: none;
+}
+
+.game-over-card {
+  width: min(30rem, calc(100% - 2rem));
+  padding: 1.6rem;
+  border-radius: 24px;
+  background: var(--panel-strong);
+  border: 2px solid rgba(214, 163, 56, 0.55);
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(110, 76, 25, 0.18);
+}
+
+.log-list li::marker {
+  color: var(--gold);
+}
+
+@keyframes driftA {
+  from { transform: translateX(0); }
+  to { transform: translateX(-140px); }
+}
+
+@keyframes driftB {
+  from { transform: scale(1.2) translateX(0); }
+  to { transform: scale(1.2) translateX(-180px); }
+}
+
+@keyframes shipBob {
+  0%, 100% { transform: translateY(-50%) translateY(-4px); }
+  50% { transform: translateY(-50%) translateY(4px); }
+}
+
+@keyframes thruster {
+  from { transform: scaleX(0.82); opacity: 0.72; }
+  to { transform: scaleX(1.12); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.75; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes blast {
+  0% { transform: scale(0.25); opacity: 1; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes torpedoSpray {
+  0% { transform: translateX(0) scale(0.8); opacity: 1; }
+  30% { transform: translateX(110px) scale(1); opacity: 1; }
+  100% { transform: translateX(360px) scale(1.06); opacity: 1; }
+}
+
+@keyframes laserSweep {
+  0% { opacity: 0; transform: translateX(-14px) rotate(-8deg) scaleX(0.4); }
+  18% { opacity: 1; }
+  50% { opacity: 1; transform: translateX(40px) rotate(0deg) scaleX(1); }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(104px) rotate(7deg) scaleX(0.7); }
+}
+
+@keyframes shieldPulse {
+  0% { transform: scale(0.84); opacity: 0.9; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+@keyframes deltaBrace {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-6px) translateY(-2px); }
+  50% { transform: translateX(0) translateY(2px); }
+  75% { transform: translateX(-4px) translateY(-1px); }
+}
+
+@keyframes evasiveAlpha {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); }
+  25% { transform: translateX(26px) translateY(-42px) rotate(-10deg); }
+  50% { transform: translateX(58px) translateY(10px) rotate(9deg); }
+  75% { transform: translateX(24px) translateY(34px) rotate(-7deg); }
+  100% { transform: translateX(0) translateY(0) rotate(0deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg) rotateX(62deg); }
+  to { transform: rotate(360deg) rotateX(62deg); }
+}
+
+@keyframes hunterDrift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 1024px) {
+  .hero-panel,
+  .voyage-layout,
+  .lane-panel,
+  .dashboard-top,
+  .resource-grid,
+  .systems-row,
+  .station-top,
+  .station-grid,
+  .play-area,
+  .actions,
+  .combat-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 1rem, 1220px);
+    padding-top: 1rem;
+  }
+
+  .scene-head,
+  .progress-copy,
+  .resource-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .battle-targets,
+  .battle-choices {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scene-window {
+    min-height: 300px;
+  }
+
+  .ship {
+    width: 176px;
+    height: 100px;
+  }
+
+  .command-column {
+    align-content: start;
+  }
+
+  .encounter-visual {
+    width: 160px;
+    height: 160px;
+    right: 18%;
+    top: 22%;
+  }
+}
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="narration-panel">
+      <p class="label">Ship Computer</p>
+      <strong id="narration-text">Computer standing by for Operation Omega 3.</strong>
+      <button id="narration-toggle" class="mode-btn" type="button">Narration On</button>
+    </section>
+
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Neo-Futurist Survival Voyage</p>
+        <h1>Operation Omega 3</h1>
+        <p class="intro">
+          A HARLEQUIN QM deep-space command adventure. Pilot the ISS Horizon's Wake across hostile
+          routes, manage fuel, oxygen, and food, and survive pirates, aliens, and very rude stars.
+        </p>
+      </div>
+
+      <div class="mode-panel">
+        <p class="label">Difficulty</p>
+        <div class="mode-switch">
+          <button id="easy-mode" class="mode-btn active" data-mode="easy" type="button">Easy</button>
+          <button id="hard-mode" class="mode-btn" data-mode="hard" type="button">Hard</button>
+        </div>
+        <p id="mode-note" class="mode-note">Easy: fewer hostiles, better odds of completing the campaign.</p>
+        <div class="campaign-summary">
+          <div>
+            <span class="label">Rank</span>
+            <strong id="rank-display">Ensign</strong>
+          </div>
+          <div>
+            <span class="label">Ship</span>
+            <strong id="ship-name-display">H.Q.M. H.A.R.L.A.Q.U.I.N. P.H.O.T.O.N.</strong>
+          </div>
+          <div>
+            <span class="label">Campaign</span>
+            <strong id="campaign-display">0 cleared / 10</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="voyage-panel">
+      <div class="scene-head">
+        <div>
+          <p class="eyebrow">Voyage Screen</p>
+          <h2>HARLEQUIN QM Flight Deck</h2>
+        </div>
+        <div class="scene-meta">
+          <span id="sector-display">Amber Expanse</span>
+          <strong id="status">Cruising</strong>
+        </div>
+      </div>
+
+      <div class="lane-panel">
+        <div class="lane-copy">
+          <span class="label">Steering Lane</span>
+          <strong id="lane-display">Center Lane</strong>
+        </div>
+        <div class="lane-controls">
+          <button class="lane-btn" data-lane="left" type="button">Left Lane</button>
+          <button class="lane-btn active" data-lane="center" type="button">Center Lane</button>
+          <button class="lane-btn" data-lane="right" type="button">Right Lane</button>
+        </div>
+      </div>
+
+      <div class="voyage-layout">
+        <div class="command-column left">
+          <button class="action-btn" data-action="burn-steady" type="button">
+            <strong>Steady Burn</strong>
+            <span>Reliable forward progress with moderate fuel use.</span>
+          </button>
+          <button class="action-btn" data-action="scavenge" type="button">
+            <strong>Scavenge Drift</strong>
+            <span>Hunt for fuel cells, air canisters, and snack-grade cargo.</span>
+          </button>
+          <button class="action-btn" data-action="scan" type="button">
+            <strong>Scan Ahead</strong>
+            <span>Build intel to soften hazards and improve combat odds.</span>
+          </button>
+        </div>
+
+        <div class="scene-stack">
+          <div class="scene-window">
+            <div class="starfield layer-one"></div>
+            <div class="starfield layer-two"></div>
+            <div class="route-line"></div>
+            <div id="blast-overlay" class="blast-overlay" aria-hidden="true"></div>
+            <div id="encounter-visual" class="encounter-visual calm" aria-hidden="true">
+              <div class="calm-aura"></div>
+            </div>
+            <div id="outpost" class="outpost" aria-hidden="true">
+              <div class="outpost-ring"></div>
+              <div class="outpost-core"></div>
+              <div class="outpost-spire"></div>
+            </div>
+            <div id="ship" class="ship" aria-hidden="true">
+              <div class="ship-halo"></div>
+              <div class="ship-wing left"></div>
+              <div class="ship-body"></div>
+              <div class="ship-wing right"></div>
+              <div class="ship-engine"></div>
+            </div>
+          </div>
+
+          <div class="progress-panel">
+            <div class="progress-copy">
+              <span class="label">Route Progress</span>
+              <strong id="distance-display">0 / 9 jumps</strong>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-goals">
+              <span>Launch</span>
+              <span id="progress-end-label">Objective</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="command-column right">
+          <button class="action-btn" data-action="burn-slingshot" type="button">
+            <strong>Slingshot Burn</strong>
+            <span>Fast progress, higher signal, and more system strain.</span>
+          </button>
+          <button class="action-btn" data-action="hydroponics" type="button">
+            <strong>Hydroponics Cycle</strong>
+            <span>Recover food and oxygen while slowing your pace.</span>
+          </button>
+          <button class="action-btn" data-action="repair" type="button">
+            <strong>Repair Grid</strong>
+            <span>Restore hull and reinforce defenses for the next impact.</span>
+          </button>
+          <button class="action-btn" data-action="silent" type="button">
+            <strong>Silent Running</strong>
+            <span>Lower your signal and avoid drawing enemy attention.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-panel">
+      <div class="dashboard-top">
+        <article class="telemetry-card">
+          <p class="label">Mission Day</p>
+          <p id="day" class="value">1</p>
+          <span class="telemetry-note">Turns survived</span>
+        </article>
+        <article class="telemetry-card">
+          <p class="label">Hull</p>
+          <p id="hull" class="value">100%</p>
+          <span class="telemetry-note">Structural integrity</span>
+        </article>
+        <article class="telemetry-card">
+          <p class="label">Morale</p>
+          <p id="morale" class="value">100%</p>
+          <span class="telemetry-note">Crew confidence</span>
+        </article>
+        <article class="telemetry-card warning">
+          <p class="label">Threat Clock</p>
+          <p id="threat-display" class="value">Quiet</p>
+          <span id="threat-note" class="telemetry-note">No active contact</span>
+        </article>
+      </div>
+
+      <div class="resource-grid">
+        <article class="resource-card fuel">
+          <div class="resource-meta">
+            <span>Fuel</span>
+            <strong id="fuel-value">78</strong>
+          </div>
+          <div class="bar"><div id="fuel-bar" class="fill"></div></div>
+          <div class="resource-foot">
+            <span id="fuel-state">Reservoirs healthy</span>
+            <span id="fuel-burn">-2 base</span>
+          </div>
+        </article>
+        <article class="resource-card oxygen">
+          <div class="resource-meta">
+            <span>Oxygen</span>
+            <strong id="oxygen-value">76</strong>
+          </div>
+          <div class="bar"><div id="oxygen-bar" class="fill"></div></div>
+          <div class="resource-foot">
+            <span id="oxygen-state">Air mix stable</span>
+            <span id="oxygen-burn">-4 base</span>
+          </div>
+        </article>
+        <article class="resource-card food">
+          <div class="resource-meta">
+            <span>Food</span>
+            <strong id="food-value">72</strong>
+          </div>
+          <div class="bar"><div id="food-bar" class="fill"></div></div>
+          <div class="resource-foot">
+            <span id="food-state">Stores well stocked</span>
+            <span id="food-burn">-4 base</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="systems-row">
+        <article class="system-chip">
+          <span class="label">Route Plan</span>
+          <strong id="goal-display">Reach Aureline Outpost in 9 jumps</strong>
+        </article>
+        <article class="system-chip">
+          <span class="label">Signal Profile</span>
+          <strong id="signal-display">Low</strong>
+        </article>
+        <article class="system-chip">
+          <span class="label">Defense Grid</span>
+          <strong id="defense-display">2</strong>
+        </article>
+        <article class="system-chip">
+          <span class="label">Nav Intel</span>
+          <strong id="intel-display">0</strong>
+        </article>
+        <article class="system-chip">
+          <span class="label">Last Hazard</span>
+          <strong id="hazard-display">Departure lane is clear</strong>
+        </article>
+        <article class="system-chip">
+          <span class="label">Encounter</span>
+          <strong id="encounter-display">None</strong>
+        </article>
+        <article class="system-chip">
+          <span class="label">Crew</span>
+          <strong id="crew-display">Bridge crew forming</strong>
+        </article>
+        <article class="system-chip">
+          <span class="label">Crew Mood</span>
+          <strong id="crew-mood-display">Science 0 | Helm 0 | Weapons 0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="map-panel">
+      <div class="section-heading">
+        <h2>Universe Map</h2>
+        <p>Watch the current mission route across the Omega sector network.</p>
+      </div>
+      <div id="universe-map" class="universe-map">
+        <div id="map-route" class="map-route"></div>
+        <div id="map-ship" class="map-ship">Ship</div>
+      </div>
+    </section>
+
+    <section id="station-panel" class="station-panel hidden">
+      <div class="section-heading">
+        <h2 id="station-title">Aureline Outpost</h2>
+        <p id="station-copy">Docked for refit. Choose the next contract and one upgrade before departing.</p>
+      </div>
+
+      <div class="station-top">
+        <article class="station-card">
+          <span class="label">Refit</span>
+          <strong id="refit-display">Fuel, oxygen, food, and hull restored</strong>
+        </article>
+        <article class="station-card">
+          <span class="label">Promotion Track</span>
+          <strong id="promotion-display">2 missions to Lieutenant</strong>
+        </article>
+        <article class="station-card">
+          <span class="label">Next Step</span>
+          <strong id="naming-display">Ship naming after mission 2</strong>
+        </article>
+      </div>
+
+      <div class="station-grid">
+        <div class="station-column">
+          <div class="section-heading">
+            <h2>Upgrades</h2>
+            <p>Pick one upgrade each time you dock.</p>
+          </div>
+          <div id="upgrade-list" class="station-list"></div>
+        </div>
+        <div class="station-column">
+          <div class="section-heading">
+            <h2>Contracts</h2>
+            <p>Choose your next assignment to continue the campaign.</p>
+          </div>
+          <div id="mission-list" class="station-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="play-area">
+      <div class="actions-panel">
+        <div class="section-heading">
+          <h2>Bridge Specials</h2>
+          <p>Extra crew abilities appear here as your campaign grows. Combat controls also dock here when enemies close in.</p>
+        </div>
+
+        <div class="actions actions-special">
+          <button id="science-action" class="action-btn hidden" data-action="science-burst" type="button">
+            <strong>Science Burst</strong>
+            <span>Science officer reads the anomaly and turns danger into intel.</span>
+          </button>
+          <button id="weapons-action" class="action-btn hidden" data-action="target-lock" type="button">
+            <strong>Target Lock</strong>
+            <span>Weapons officer primes the next fight with a stronger attack angle.</span>
+          </button>
+        </div>
+
+        <button id="restart-btn" class="restart-btn" hidden type="button">Restart Voyage</button>
+      </div>
+
+      <div class="log-panel">
+        <div class="section-heading">
+          <h2>Captain's Log</h2>
+          <p>Every jump leaves a trace. Use the log to read the route and adjust your strategy.</p>
+        </div>
+        <ol id="log" class="log-list"></ol>
+      </div>
+    </section>
+
+    <section id="game-over-panel" class="game-over-panel hidden">
+      <div class="game-over-card">
+        <p class="eyebrow">Mission Summary</p>
+        <h2 id="game-over-title">Game Over</h2>
+        <p id="game-over-copy" class="intro">The voyage has ended.</p>
+        <button id="game-over-restart" class="restart-btn" type="button">Play Again</button>
+      </div>
+    </section>
+
+    <section id="battle-modal" class="battle-modal hidden">
+      <div class="battle-card">
+        <div class="battle-head">
+          <div>
+            <p class="eyebrow">Battle Station</p>
+            <h2 id="battle-title">Enemy Contact</h2>
+          </div>
+          <div class="battle-meta">
+            <span id="battle-round">Round 1</span>
+            <strong id="battle-enemy-health">Enemy Integrity 8</strong>
+          </div>
+        </div>
+
+        <div class="battle-stage">
+          <div id="battle-player-ship" class="battle-player-ship"></div>
+          <div id="battle-projectile" class="battle-projectile"></div>
+          <div id="battle-laser" class="battle-laser"></div>
+          <div id="battle-explosion" class="battle-explosion"></div>
+          <div id="battle-enemy" class="battle-enemy"></div>
+        </div>
+
+        <div class="battle-targets">
+          <button class="target-btn active" data-target="engines" type="button">Target Engines</button>
+          <button class="target-btn" data-target="weapons" type="button">Target Weapons</button>
+          <button class="target-btn" data-target="shields" type="button">Target Shields</button>
+          <button class="target-btn" data-target="bridge" type="button">Target Bridge</button>
+        </div>
+
+        <div class="battle-choices">
+          <button class="combat-btn" data-combat="torpedoes" type="button">
+            <strong id="combat-label-1">Photon Torpedoes</strong>
+            <span id="combat-copy-1">Heavy hit with a chance to crack the target fast.</span>
+          </button>
+          <button class="combat-btn" data-combat="spray" type="button">
+            <strong id="combat-label-2">Wide Spray Laser</strong>
+            <span id="combat-copy-2">Reliable sweep attack that clips fast movers.</span>
+          </button>
+          <button class="combat-btn" data-combat="delta" type="button">
+            <strong id="combat-label-3">Defense Pattern Delta</strong>
+            <span id="combat-copy-3">Tighten shields and absorb the counterattack.</span>
+          </button>
+          <button class="combat-btn" data-combat="alpha3" type="button">
+            <strong id="combat-label-4">Evasive Alpha 3</strong>
+            <span id="combat-copy-4">Fast escape vector that trades fuel for position.</span>
+          </button>
+        </div>
+
+        <p id="combat-summary" class="battle-summary">Enemy contact detected.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+const MAX_RESOURCE = 100;
+const CAMPAIGN_TARGET = 10;
+
+const sectorNames = [
+  "Amber Expanse",
+  "Citrine Reach",
+  "Velour Drift",
+  "Chrome Rift",
+  "Helios Cut",
+  "Aureline Approach"
+];
+
+const missionTemplates = [
+  {
+    id: "rescue_colony",
+    title: "Rescue the Colony",
+    destination: "Kelora Colony",
+    briefing: "Carry emergency stores through unstable lanes and extract survivors.",
+    targetProgress: 12,
+    reward: { morale: 5, food: -2 },
+    modifiers: { upkeepFood: 1, hazardBias: "supernova" }
+  },
+  {
+    id: "transport_diplomat",
+    title: "Transport the Diplomat",
+    destination: "Mirador Embassy",
+    briefing: "Move a high-value passenger through pirate-heavy sectors without taking hits.",
+    targetProgress: 12,
+    reward: { defense: 1, signal: 1 },
+    modifiers: { enemyBias: 0.08, moraleRisk: 1 }
+  },
+  {
+    id: "escort_medical",
+    title: "Escort Medical Freight",
+    destination: "Aster Clinic",
+    briefing: "Keep delicate cargo stable while threading through anomaly fields.",
+    targetProgress: 13,
+    reward: { oxygen: 6, hull: 4 },
+    modifiers: { upkeepFuel: 1, hazardBias: "wormhole" }
+  },
+  {
+    id: "scout_rift",
+    title: "Scout the Rift",
+    destination: "Chrome Rift Gate",
+    briefing: "Push deep into anomaly country and return with nav data.",
+    targetProgress: 13,
+    reward: { intel: 2, signal: -1 },
+    modifiers: { hazardBias: "gravity" }
+  },
+  {
+    id: "break_siege",
+    title: "Break the Siege",
+    destination: "Dorian Hold",
+    briefing: "Punch through a live alien cordon and deliver reinforcements.",
+    targetProgress: 14,
+    reward: { defense: 2, morale: 3 },
+    modifiers: { enemyBias: 0.15, alienPressure: 2 }
+  }
+];
+
+const upgradeTemplates = [
+  {
+    id: "bigger_tanks",
+    title: "Auxiliary Tanks",
+    description: "Start each mission with more fuel reserves.",
+    apply(campaign) {
+      campaign.upgrades.fuelBonus += 12;
+    }
+  },
+  {
+    id: "filter_array",
+    title: "Filter Array",
+    description: "Increase oxygen reserve and lower oxygen upkeep.",
+    apply(campaign) {
+      campaign.upgrades.oxygenBonus += 8;
+      campaign.upgrades.oxygenUpkeepReduction += 1;
+    }
+  },
+  {
+    id: "hydro_vault",
+    title: "Hydro Vault",
+    description: "Increase food stores and make hydroponics more effective.",
+    apply(campaign) {
+      campaign.upgrades.foodBonus += 8;
+      campaign.upgrades.hydroponicsBonus += 4;
+    }
+  },
+  {
+    id: "armor_belts",
+    title: "Armor Belts",
+    description: "Start with stronger hull and an extra defense point.",
+    apply(campaign) {
+      campaign.upgrades.hullBonus += 8;
+      campaign.upgrades.defenseBonus += 1;
+    }
+  },
+  {
+    id: "oracle_array",
+    title: "Oracle Array",
+    description: "Begin missions with intel and improved scans.",
+    apply(campaign) {
+      campaign.upgrades.intelBonus += 1;
+      campaign.upgrades.scanBonus += 1;
+    }
+  }
+];
+
+const ranks = [
+  { min: 10, title: "Captain" },
+  { min: 5, title: "Commander" },
+  { min: 3, title: "Lieutenant" },
+  { min: 0, title: "Ensign" }
+];
+
+const encounterFlavor = {
+  wormhole: [
+    "A wormhole tears open ahead and flings the ship farther down-route. Wheeeeee, probably.",
+    "Space folds like paper and the ship pops out somewhere much more convenient, which seems suspicious.",
+    "A blue spiral gulps the ship, burps once, and drops you farther along the lane."
+  ],
+  supernova: [
+    "A nearby star erupts. Everybody agrees exploding suns are extremely rude.",
+    "A stellar blast rolls across the hull like a giant cosmic drum solo nobody asked for.",
+    "The viewscreen turns white-hot as a dying star throws a full-on space tantrum."
+  ],
+  gravity: [
+    "Twin stars drag the ship off course and force a costly correction burn. Gravity is being extra today.",
+    "A binary gravity well grabs the ship and yanks your route sideways like it pays the bills here.",
+    "The flight computer politely calls it a mass event. The crew calls it, more accurately, a giant problem."
+  ],
+  salvage: [
+    "A derelict cargo pod breaks apart and showers the ship with usable supplies. Free stuff from space is the best kind.",
+    "A broken freighter crate drifts past with just enough useful junk to make everyone believe in luck again.",
+    "The tractor beam reels in loose containers. Space junk becomes dinner and fuel, which is honestly impressive."
+  ],
+  calm: [
+    "For one turn the route is quiet enough to breathe.",
+    "The stars hold still long enough for the crew to unclench a little.",
+    "No pirates, no aliens, no exploding anything. Which is nice and also a tiny bit suspicious."
+  ],
+  pirates: [
+    "A pirate corsair barrels in with too much confidence and too many cannons.",
+    "Pirate raiders cut across your bow and immediately begin making truly world-class bad choices.",
+    "A corsair flashes stolen running lights and tries to bully your ship off the lane. Rude."
+  ],
+  aliens: [
+    "An alien huntship glides in like it has been planning this all day.",
+    "A bioship rises out of the dark and points every glowing part at you, which feels personal.",
+    "An alien hunter locks on and closes in with the kind of hum that means trouble."
+  ]
+};
+
+const enemyNames = {
+  pirates: ["Corsair Blacklime", "Marauder Vex", "Red Jackal", "The Ragged Comet", "Skiff Brassfang"],
+  aliens: ["Void Thorn", "Shard Singer", "Gloom Manta", "Needle Crown", "Hush Leviathan"]
+};
+
+const modes = {
+  easy: {
+    fuel: 100,
+    oxygen: 90,
+    food: 84,
+    hull: 100,
+    morale: 100,
+    defense: 2,
+    intel: 0,
+    signal: 1,
+    upkeep: { fuel: 1, oxygen: 2, food: 2 },
+    enemyBias: 0.14,
+    alienStart: false,
+    description: "Easy: fewer hostiles, better odds of completing the campaign."
+  },
+  hard: {
+    fuel: 94,
+    oxygen: 80,
+    food: 74,
+    hull: 100,
+    morale: 94,
+    defense: 1,
+    intel: 0,
+    signal: 4,
+    upkeep: { fuel: 2, oxygen: 4, food: 3 },
+    enemyBias: 0.46,
+    alienStart: true,
+    description: "Hard: aliens are active immediately and the campaign is ruthless."
+  }
+};
+
+function createCampaign(mode = "easy") {
+  return {
+    mode,
+    shipName: "H.Q.M. H.A.R.L.A.Q.U.I.N. P.H.O.T.O.N.",
+    missionsCompleted: 0,
+    rank: "Ensign",
+    crew: [],
+    relationships: {
+      science: 0,
+      helm: 0,
+      weapons: 0
+    },
+    upgrades: {
+      fuelBonus: 0,
+      oxygenBonus: 0,
+      foodBonus: 0,
+      hullBonus: 0,
+      defenseBonus: 0,
+      intelBonus: 0,
+      scanBonus: 0,
+      oxygenUpkeepReduction: 0,
+      hydroponicsBonus: 0
+    },
+    upgradeLevels: {},
+    currentMission: null,
+    missionChoices: [],
+    upgradeChoices: [],
+    stationPhase: false
+  };
+}
+
+function pickMissionChoices(completed) {
+  const start = completed % missionTemplates.length;
+  return [
+    missionTemplates[start % missionTemplates.length],
+    missionTemplates[(start + 1) % missionTemplates.length],
+    missionTemplates[(start + 2) % missionTemplates.length]
+  ];
+}
+
+function pickUpgradeChoices(completed) {
+  const start = completed % upgradeTemplates.length;
+  return [
+    upgradeTemplates[start % upgradeTemplates.length],
+    upgradeTemplates[(start + 1) % upgradeTemplates.length],
+    upgradeTemplates[(start + 2) % upgradeTemplates.length]
+  ];
+}
+
+function getRank(missionsCompleted) {
+  return ranks.find((rank) => missionsCompleted >= rank.min).title;
+}
+
+function nextPromotionText(missionsCompleted) {
+  if (missionsCompleted >= 10) return "Captain achieved";
+  if (missionsCompleted >= 5) return `${10 - missionsCompleted} missions to Captain`;
+  if (missionsCompleted >= 3) return `${5 - missionsCompleted} missions to Commander`;
+  return `${3 - missionsCompleted} missions to Lieutenant`;
+}
+
+function createMissionState(campaign, mission) {
+  const config = modes[campaign.mode];
+  const upgrades = campaign.upgrades;
+  const upkeep = {
+    fuel: config.upkeep.fuel + (mission.modifiers.upkeepFuel || 0),
+    oxygen: Math.max(1, config.upkeep.oxygen - upgrades.oxygenUpkeepReduction),
+    food: config.upkeep.food + (mission.modifiers.upkeepFood || 0)
+  };
+
+  return {
+    campaign,
+    mode: campaign.mode,
+    mission,
+    day: 1,
+    progress: 0,
+    targetProgress: mission.targetProgress,
+    fuel: clamp(config.fuel + upgrades.fuelBonus),
+    oxygen: clamp(config.oxygen + upgrades.oxygenBonus),
+    food: clamp(config.food + upgrades.foodBonus),
+    hull: clamp(config.hull + upgrades.hullBonus),
+    morale: config.morale,
+    defense: config.defense + upgrades.defenseBonus,
+    intel: config.intel + upgrades.intelBonus,
+    signal: config.signal,
+    combatBonus: 0,
+    lane: "center",
+    upkeep,
+    aliensActive: config.alienStart || mission.id === "break_siege",
+    alienThreat: config.alienStart || mission.id === "break_siege" ? 6 : 0,
+    sector: sectorNames[0],
+    encounter: "None",
+    lastHazard: `${mission.destination} route is clear`,
+    status: "Cruising",
+    combat: null,
+    gameOver: false,
+    won: false,
+    stationPhase: false,
+    log: [
+      `Mission ${campaign.missionsCompleted + 1}: ${mission.title}. Destination ${mission.destination}.`
+    ]
+  };
+}
+
+let campaign = createCampaign();
+let state = createMissionState(campaign, missionTemplates[0]);
+let audioContext = null;
+let narrationEnabled = true;
+let narrationTimer = null;
+
+const dayEl = document.querySelector("#day");
+const hullEl = document.querySelector("#hull");
+const moraleEl = document.querySelector("#morale");
+const statusEl = document.querySelector("#status");
+const narrationTextEl = document.querySelector("#narration-text");
+const narrationToggleEl = document.querySelector("#narration-toggle");
+const threatDisplayEl = document.querySelector("#threat-display");
+const threatNoteEl = document.querySelector("#threat-note");
+const distanceDisplayEl = document.querySelector("#distance-display");
+const progressFillEl = document.querySelector("#progress-fill");
+const progressEndLabelEl = document.querySelector("#progress-end-label");
+const sectorDisplayEl = document.querySelector("#sector-display");
+const laneDisplayEl = document.querySelector("#lane-display");
+const fuelValueEl = document.querySelector("#fuel-value");
+const oxygenValueEl = document.querySelector("#oxygen-value");
+const foodValueEl = document.querySelector("#food-value");
+const fuelBarEl = document.querySelector("#fuel-bar");
+const oxygenBarEl = document.querySelector("#oxygen-bar");
+const foodBarEl = document.querySelector("#food-bar");
+const fuelStateEl = document.querySelector("#fuel-state");
+const oxygenStateEl = document.querySelector("#oxygen-state");
+const foodStateEl = document.querySelector("#food-state");
+const fuelBurnEl = document.querySelector("#fuel-burn");
+const oxygenBurnEl = document.querySelector("#oxygen-burn");
+const foodBurnEl = document.querySelector("#food-burn");
+const goalDisplayEl = document.querySelector("#goal-display");
+const signalDisplayEl = document.querySelector("#signal-display");
+const defenseDisplayEl = document.querySelector("#defense-display");
+const intelDisplayEl = document.querySelector("#intel-display");
+const hazardDisplayEl = document.querySelector("#hazard-display");
+const encounterDisplayEl = document.querySelector("#encounter-display");
+const crewMoodDisplayEl = document.querySelector("#crew-mood-display");
+const shipNameDisplayEl = document.querySelector("#ship-name-display");
+const rankDisplayEl = document.querySelector("#rank-display");
+const campaignDisplayEl = document.querySelector("#campaign-display");
+const logEl = document.querySelector("#log");
+const shipEl = document.querySelector("#ship");
+const encounterVisualEl = document.querySelector("#encounter-visual");
+const blastOverlayEl = document.querySelector("#blast-overlay");
+const mapEl = document.querySelector("#universe-map");
+const mapRouteEl = document.querySelector("#map-route");
+const mapShipEl = document.querySelector("#map-ship");
+const restartBtn = document.querySelector("#restart-btn");
+const modeNoteEl = document.querySelector("#mode-note");
+const battleModalEl = document.querySelector("#battle-modal");
+const battleTitleEl = document.querySelector("#battle-title");
+const battleRoundEl = document.querySelector("#battle-round");
+const battleEnemyHealthEl = document.querySelector("#battle-enemy-health");
+const battleStageEl = document.querySelector(".battle-stage");
+const combatSummaryEl = document.querySelector("#combat-summary");
+const modeButtons = [...document.querySelectorAll(".mode-btn")];
+const actionButtons = [...document.querySelectorAll(".action-btn")];
+const combatButtons = [...document.querySelectorAll(".combat-btn")];
+const laneButtons = [...document.querySelectorAll(".lane-btn")];
+const targetButtons = [...document.querySelectorAll(".target-btn")];
+const stationPanelEl = document.querySelector("#station-panel");
+const stationTitleEl = document.querySelector("#station-title");
+const stationCopyEl = document.querySelector("#station-copy");
+const refitDisplayEl = document.querySelector("#refit-display");
+const promotionDisplayEl = document.querySelector("#promotion-display");
+const namingDisplayEl = document.querySelector("#naming-display");
+const upgradeListEl = document.querySelector("#upgrade-list");
+const missionListEl = document.querySelector("#mission-list");
+
+function clamp(value, min = 0, max = MAX_RESOURCE) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function clampThreat(value) {
+  return Math.max(0, Math.min(10, value));
+}
+
+function sample(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function adjustRelationship(role, delta) {
+  campaign.relationships[role] = Math.max(-3, Math.min(3, campaign.relationships[role] + delta));
+}
+
+function narrate(message) {
+  if (!narrationEnabled || !narrationTextEl) return;
+  narrationTextEl.textContent = message;
+  if (narrationTimer) {
+    clearTimeout(narrationTimer);
+    narrationTimer = null;
+  }
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const words = message.split(/\s+/).slice(0, 10);
+  let delay = 0;
+  words.forEach((word) => {
+    const base = 180 + (word.charCodeAt(0) % 8) * 28;
+    setTimeout(() => {
+      playTone({ frequency: base, duration: 0.05, type: "square", slideTo: base + 40, gain: 0.012 });
+      setTimeout(() => playTone({ frequency: base / 2, duration: 0.05, type: "triangle", slideTo: base, gain: 0.008 }), 28);
+    }, delay);
+    delay += 88;
+  });
+  narrationTimer = setTimeout(() => {
+    narrationTimer = null;
+  }, delay + 40);
+}
+
+function syncCrew() {
+  const crew = ["Command Cadet"];
+  if (campaign.missionsCompleted >= 1) crew.push("Science Officer");
+  if (campaign.missionsCompleted >= 2) crew.push("Helm Officer");
+  if (campaign.missionsCompleted >= 3) crew.push("Weapons Officer");
+  if (campaign.missionsCompleted >= 5) crew.push("Tactical XO");
+  campaign.crew = crew;
+}
+
+function getAudioContext() {
+  if (!audioContext) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    audioContext = new AudioCtx();
+  }
+  if (audioContext.state === "suspended") {
+    audioContext.resume().catch(() => {});
+  }
+  return audioContext;
+}
+
+function playTone({ frequency = 440, duration = 0.1, type = "triangle", gain = 0.025, slideTo = null }) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const amp = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(frequency, ctx.currentTime);
+  if (slideTo) {
+    osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
+  }
+  amp.gain.setValueAtTime(gain, ctx.currentTime);
+  amp.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+  osc.connect(amp);
+  amp.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + duration);
+}
+
+function playSound(kind) {
+  if (kind === "click") playTone({ frequency: 520, duration: 0.06, slideTo: 680, gain: 0.02 });
+  if (kind === "scan") {
+    playTone({ frequency: 720, duration: 0.08, type: "square", slideTo: 920, gain: 0.018 });
+    setTimeout(() => playTone({ frequency: 920, duration: 0.08, type: "square", slideTo: 1120, gain: 0.016 }), 70);
+  }
+  if (kind === "explosion") {
+    playTone({ frequency: 120, duration: 0.26, type: "sawtooth", slideTo: 48, gain: 0.04 });
+    setTimeout(() => playTone({ frequency: 230, duration: 0.14, type: "triangle", slideTo: 110, gain: 0.02 }), 35);
+  }
+  if (kind === "win") {
+    playTone({ frequency: 523, duration: 0.14, type: "triangle", slideTo: 659, gain: 0.03 });
+    setTimeout(() => playTone({ frequency: 784, duration: 0.18, type: "triangle", slideTo: 988, gain: 0.03 }), 130);
+  }
+}
+
+function triggerBlast() {
+  if (!blastOverlayEl) return;
+  blastOverlayEl.classList.remove("active");
+  void blastOverlayEl.offsetWidth;
+  blastOverlayEl.classList.add("active");
+  setTimeout(() => blastOverlayEl.classList.remove("active"), 540);
+}
+
+function updateResource(key, delta) {
+  state[key] = clamp(state[key] + delta);
+}
+
+function updateStat(key, delta, max = 10) {
+  state[key] = Math.max(0, Math.min(max, state[key] + delta));
+}
+
+function logEntry(message) {
+  state.log.unshift(message);
+  narrate(message);
+}
+
+function describeLevel(value, labels) {
+  if (value <= labels[0][0]) return labels[0][1];
+  if (value <= labels[1][0]) return labels[1][1];
+  if (value <= labels[2][0]) return labels[2][1];
+  return labels[3][1];
+}
+
+function getSignalLabel() {
+  return describeLevel(state.signal, [
+    [1, "Minimal"],
+    [4, "Low"],
+    [7, "Bright"],
+    [10, "Blazing"]
+  ]);
+}
+
+function getThreatLabel() {
+  if (!state.aliensActive && state.encounter === "None") return "Quiet";
+  return describeLevel(state.alienThreat, [
+    [2, "Low"],
+    [5, "Rising"],
+    [8, "Active"],
+    [10, "Severe"]
+  ]);
+}
+
+function describeResource(resource, value) {
+  const labels = {
+    fuel: [[18, "Emergency reserve"], [40, "Burns constrained"], [70, "Reservoirs healthy"], [100, "Tanks comfortably full"]],
+    oxygen: [[18, "Air mix critical"], [40, "Filters strained"], [70, "Air mix stable"], [100, "Life support abundant"]],
+    food: [[18, "Crew is starving"], [40, "Rations are thin"], [70, "Stores well stocked"], [100, "Galley is secure"]]
+  };
+  return describeLevel(value, labels[resource]);
+}
+
+function chooseSector() {
+  const ratio = state.progress / state.targetProgress;
+  const index = Math.min(Math.floor(ratio * sectorNames.length), sectorNames.length - 1);
+  state.sector = sectorNames[index];
+}
+
+function setEncounter(name, hazardClass, detail) {
+  state.encounter = name;
+  state.lastHazard = detail;
+  encounterVisualEl.className = `encounter-visual ${hazardClass}`;
+  encounterVisualEl.innerHTML = hazardClass === "gravity" ? '<div class="gravity-arc"></div>' : '<div class="calm-aura"></div>';
+}
+
+function renderUniverseMap() {
+  if (!mapEl) return;
+  mapEl.querySelectorAll(".map-node, .map-label").forEach((node) => node.remove());
+  const points = [
+    { name: "Aureline Outpost", x: 12, y: 72 },
+    { name: "Kelora Colony", x: 26, y: 22 },
+    { name: "Mirador Embassy", x: 42, y: 42 },
+    { name: "Aster Clinic", x: 56, y: 20 },
+    { name: "Chrome Rift Gate", x: 74, y: 62 },
+    { name: "Dorian Hold", x: 86, y: 30 }
+  ];
+  points.forEach((point) => {
+    const node = document.createElement("div");
+    node.className = "map-node";
+    node.style.left = `${point.x}%`;
+    node.style.top = `${point.y}%`;
+    const label = document.createElement("div");
+    label.className = "map-label";
+    label.style.left = `${point.x}%`;
+    label.style.top = `${point.y}%`;
+    label.textContent = point.name;
+    mapEl.appendChild(node);
+    mapEl.appendChild(label);
+  });
+  const current = points.find((point) => point.name === state.mission.destination) || points[0];
+  const launch = points[0];
+  mapRouteEl.style.left = `${Math.min(launch.x, current.x)}%`;
+  mapRouteEl.style.top = `${Math.min(launch.y, current.y)}%`;
+  mapRouteEl.style.width = `${Math.abs(current.x - launch.x)}%`;
+  mapRouteEl.style.height = `${Math.abs(current.y - launch.y) + 12}%`;
+  const shipX = launch.x + ((current.x - launch.x) * (state.progress / state.targetProgress));
+  const shipY = launch.y + ((current.y - launch.y) * (state.progress / state.targetProgress));
+  mapShipEl.style.left = `${shipX}%`;
+  mapShipEl.style.top = `${shipY}%`;
+}
+
+function applyUpkeep() {
+  updateResource("fuel", -state.upkeep.fuel);
+  updateResource("oxygen", -state.upkeep.oxygen);
+  updateResource("food", -state.upkeep.food);
+  if (state.food < 24) state.morale = clamp(state.morale - 3 - (state.mission.modifiers.moraleRisk || 0));
+  if (state.oxygen < 22) state.hull = clamp(state.hull - 3);
+  if (state.fuel < 18) state.morale = clamp(state.morale - 2);
+}
+
+function maybeActivateAliens() {
+  if (state.aliensActive) return;
+  if (state.mode === "hard" || state.day >= 10 || state.mission.id === "break_siege") {
+    state.aliensActive = true;
+    state.alienThreat = Math.max(state.alienThreat, 4 + (state.mission.modifiers.alienPressure || 0));
+    logEntry(`Day ${state.day}: alien huntships lock onto your route signature. Somewhere, the danger music starts up.`);
+  }
+}
+
+function applyAction(action) {
+  const hydroBonus = state.campaign.upgrades.hydroponicsBonus;
+  const scanBonus = state.campaign.upgrades.scanBonus;
+
+  switch (action) {
+    case "burn-steady":
+      updateResource("fuel", -2);
+      updateResource("oxygen", -1);
+      state.progress += 1;
+      adjustRelationship("helm", 1);
+      logEntry("You order a steady burn along the safer trade lane. Nice and smooth, like space butter.");
+      break;
+    case "burn-slingshot":
+      updateResource("fuel", -6);
+      updateResource("oxygen", -2);
+      state.hull = clamp(state.hull - 1);
+      state.progress += 2;
+      updateStat("signal", 2);
+      state.morale = clamp(state.morale + 2);
+      adjustRelationship("weapons", 1);
+      adjustRelationship("science", -1);
+      logEntry("You dive into a hard slingshot burn to gain distance fast. Everyone pretends this was always the plan.");
+      break;
+    case "scan":
+      updateResource("fuel", -1);
+      updateResource("oxygen", -1);
+      updateStat("intel", 2 + scanBonus);
+      updateStat("signal", -1);
+      adjustRelationship("science", 1);
+      logEntry("Long-range scans map routes, contacts, and radiation fronts ahead. The nav computer is feeling very smug.");
+      break;
+    case "scavenge": {
+      const fuelGain = 7 + Math.floor(Math.random() * 5);
+      const oxygenGain = 2 + Math.floor(Math.random() * 3);
+      const foodGain = 2 + Math.floor(Math.random() * 4);
+      updateResource("fuel", fuelGain);
+      updateResource("oxygen", oxygenGain);
+      updateResource("food", foodGain);
+      updateStat("signal", 1);
+      state.morale = clamp(state.morale + 1);
+      adjustRelationship("science", 1);
+      adjustRelationship("helm", -1);
+      logEntry(`Scavenge teams reel in cracked fuel cells and emergency stores. Fuel +${fuelGain}, oxygen +${oxygenGain}, food +${foodGain}. Space junk remains weirdly helpful.`);
+      break;
+    }
+    case "repair":
+      updateResource("fuel", -2);
+      updateResource("food", -1);
+      state.hull = clamp(state.hull + 12);
+      updateStat("defense", 2);
+      state.morale = clamp(state.morale + 2);
+      adjustRelationship("helm", -1);
+      logEntry("The crew rebuilds plating seams and rebalances the defense grid with heroic amounts of wrench-turning.");
+      break;
+    case "hydroponics":
+      updateResource("fuel", -1);
+      updateResource("oxygen", 6);
+      updateResource("food", 12 + hydroBonus);
+      state.morale = clamp(state.morale - 1);
+      updateStat("signal", -1);
+      adjustRelationship("science", 1);
+      logEntry("You divert power into the grow decks for a recovery cycle. Space lettuce saves the day again.");
+      break;
+    case "silent":
+      updateResource("fuel", -1);
+      updateResource("oxygen", -2);
+      updateStat("signal", -3);
+      state.morale = clamp(state.morale - 2);
+      adjustRelationship("helm", 1);
+      adjustRelationship("weapons", -1);
+      logEntry("The ship runs cold and dark, hiding on minimal output and maximum sneaking.");
+      break;
+    case "science-burst":
+      updateResource("fuel", -2);
+      updateResource("oxygen", -1);
+      updateStat("intel", 3 + scanBonus);
+      state.alienThreat = clampThreat(state.alienThreat - 1);
+      adjustRelationship("science", 1);
+      logEntry("Your science officer translates a pile of cosmic weirdness into useful answers, which is a very science-officer thing to do.");
+      break;
+    case "target-lock":
+      updateResource("fuel", -2);
+      updateStat("signal", 1);
+      state.combatBonus += 2;
+      updateStat("defense", 1);
+      adjustRelationship("weapons", 1);
+      logEntry("Your weapons officer paints likely targets and mutters, 'Please stand still for one second.'");
+      break;
+    default:
+      break;
+  }
+}
+
+function startCombat(type) {
+  const baseStrength = type === "aliens" ? 5 : 4;
+  const displayName = sample(enemyNames[type]);
+  const variant = 1 + Math.floor(Math.random() * 3);
+  const rounds = type === "aliens" ? 5 : 4;
+  state.combat = {
+    type,
+    name: displayName,
+    variant,
+    strength: baseStrength + Math.floor(Math.random() * 2),
+    integrity: type === "aliens" ? 11 : 9,
+    round: 1,
+    roundsRemaining: rounds,
+    target: "engines"
+  };
+  setEncounter(displayName, type, `${displayName} intercepts the ${campaign.shipName}`);
+  state.status = "Engaged";
+  combatSummaryEl.textContent = `${displayName} blocks your lane. Pick a combat response to finish the turn.`;
+  logEntry(sample(encounterFlavor[type]));
+  playSound("click");
+}
+
+function environmentEvent() {
+  const roll = Math.random();
+  const mitigation = Math.min(2, Math.floor(state.intel / 2));
+  const defenseReduction = Math.min(4, state.defense);
+  const bias = state.mission.modifiers.hazardBias;
+
+  if (bias === "wormhole" && roll < 0.3) {
+    const fuelLoss = Math.max(1, 3 - mitigation);
+    const oxygenLoss = Math.random() < 0.5 ? 0 : 1;
+    updateResource("fuel", -fuelLoss);
+    updateResource("oxygen", -oxygenLoss);
+    state.progress += 2;
+    setEncounter("Wormhole", "wormhole", `A wormhole folds space. Fuel -${fuelLoss}${oxygenLoss ? `, oxygen -${oxygenLoss}` : ""}, progress +2`);
+    logEntry(sample(encounterFlavor.wormhole));
+    return;
+  }
+
+  if (roll < 0.22) {
+    const fuelLoss = Math.max(1, 4 - mitigation);
+    const oxygenLoss = Math.max(1, 3 - mitigation);
+    const jumpGain = 1 + (Math.random() < 0.25 ? 1 : 0);
+    updateResource("fuel", -fuelLoss);
+    updateResource("oxygen", -oxygenLoss);
+    state.progress += jumpGain;
+    setEncounter("Wormhole", "wormhole", `A wormhole folds space. Fuel -${fuelLoss}, oxygen -${oxygenLoss}, progress +${jumpGain}`);
+    logEntry(sample(encounterFlavor.wormhole));
+    return;
+  }
+
+  if (roll < 0.44) {
+    const hullLoss = Math.max(2, 8 - defenseReduction - mitigation);
+    const moraleLoss = Math.max(1, 2 + Math.floor(Math.random() * 2) - mitigation);
+    state.hull = clamp(state.hull - hullLoss);
+    state.morale = clamp(state.morale - moraleLoss);
+    setEncounter("Exploding Star", "supernova", `An exploding star hits the hull. Hull -${hullLoss}, morale -${moraleLoss}`);
+    logEntry(sample(encounterFlavor.supernova));
+    return;
+  }
+
+  if (roll < 0.62) {
+    const fuelLoss = Math.max(2, 5 - mitigation);
+    const progressLoss = state.progress > 0 ? 1 : 0;
+    updateResource("fuel", -fuelLoss);
+    state.progress = Math.max(0, state.progress - progressLoss);
+    setEncounter("Binary Gravity Well", "gravity", `Twin gravity wells pull you off line. Fuel -${fuelLoss}${progressLoss ? ", progress -1" : ""}`);
+    logEntry(sample(encounterFlavor.gravity));
+    return;
+  }
+
+  if (roll < 0.8) {
+    const fuelGain = 4 + Math.floor(Math.random() * 4);
+    const foodGain = 2 + Math.floor(Math.random() * 5);
+    updateResource("fuel", fuelGain);
+    updateResource("food", foodGain);
+    setEncounter("Derelict Cache", "salvage", `A drifting cache yields fuel +${fuelGain}, food +${foodGain}`);
+    logEntry(sample(encounterFlavor.salvage));
+    return;
+  }
+
+  if (roll < 0.9) {
+    const calmBoost = 2 + Math.floor(Math.random() * 3);
+    state.morale = clamp(state.morale + calmBoost);
+    if (Math.random() < 0.4) updateStat("intel", 1);
+    setEncounter("Quiet Lane", "calm", `The lane stays calm. Morale +${calmBoost}`);
+    logEntry(sample(encounterFlavor.calm));
+    return;
+  }
+
+  const sensorGift = 1 + Math.floor(Math.random() * 2);
+  updateStat("intel", sensorGift);
+  setEncounter("Strange Signal", "calm", `A quiet signal drifts by. Intel +${sensorGift}`);
+  logEntry("A mysterious radio chirp wanders through the cabin. The science station writes that down immediately and far too enthusiastically.");
+}
+
+function enemyEvent() {
+  const alienChance = state.aliensActive ? 0.65 : 0.35;
+  const foe = Math.random() < alienChance ? "aliens" : "pirates";
+  startCombat(foe);
+}
+
+function triggerEvent() {
+  maybeActivateAliens();
+  const missionEnemyBias = state.mission.modifiers.enemyBias || 0;
+  const laneEnemy = state.lane === "right" ? 0.12 : state.lane === "left" ? -0.06 : 0;
+  const laneHazard = state.lane === "left" ? 0.12 : state.lane === "right" ? -0.04 : 0;
+  state.progress += state.lane === "right" && Math.random() < 0.28 ? 1 : 0;
+  const baseEnemyChance = modes[state.mode].enemyBias + missionEnemyBias + laneEnemy + state.signal * 0.035 - state.intel * 0.015;
+  const enemyChance = Math.max(0.1, Math.min(0.85, baseEnemyChance));
+
+  if (Math.random() < enemyChance) {
+    enemyEvent();
+    if (state.aliensActive) state.alienThreat = clampThreat(state.alienThreat + 1 + (state.mission.modifiers.alienPressure || 0));
+    return;
+  }
+
+  if (state.lane === "left" && Math.random() < laneHazard) {
+    updateStat("intel", 1);
+    adjustRelationship("science", 1);
+  }
+  if (state.lane === "right" && Math.random() < 0.3) {
+    adjustRelationship("weapons", 1);
+  }
+  environmentEvent();
+  if (state.aliensActive) state.alienThreat = clampThreat(state.alienThreat + (state.signal >= 6 ? 1 : 0));
+}
+
+function resolveCombat(choice) {
+  if (!state.combat || state.gameOver) return;
+  const foe = state.combat.type;
+  const attackPower = state.defense + Math.floor(state.intel / 2) + state.combatBonus;
+  const targetBonus = state.combat.target === "engines" ? 1 : state.combat.target === "weapons" ? 2 : state.combat.target === "bridge" ? 3 : 0;
+  let damage = 0;
+  let guard = 0;
+  let escaped = false;
+  battleStageEl.classList.remove("fire-torpedoes", "fire-spray", "fire-delta", "fire-evasive", "fire-hit");
+  void battleStageEl.offsetWidth;
+
+  if (choice === "torpedoes") {
+    updateResource("fuel", -3);
+    damage = 3 + attackPower + targetBonus + Math.floor(Math.random() * 2);
+    battleStageEl.classList.add("fire-torpedoes");
+    logEntry("Quantum torpedoes fan out in a sparkling spread. Everybody on the bridge tries to look dramatic and mostly succeeds.");
+  }
+
+  if (choice === "spray") {
+    updateResource("fuel", -2);
+    damage = (foe === "pirates" ? 4 : 3) + Math.floor(attackPower / 2) + (state.combat.target === "shields" ? 2 : 0);
+    battleStageEl.classList.add("fire-spray");
+    logEntry("The wide-spectrum laser sweeps across the whole lane in one bright, angry arc of justice.");
+  }
+
+  if (choice === "delta") {
+    guard = 3 + Math.floor(state.defense / 2);
+    updateStat("defense", 1);
+    battleStageEl.classList.add("fire-delta");
+    logEntry("Defense Pattern Delta locks the ship into a polished shield wall. Very official. Very shiny.");
+  }
+
+  if (choice === "alpha3") {
+    updateResource("fuel", -3);
+    updateResource("oxygen", -1);
+    battleStageEl.classList.add("fire-evasive");
+    escaped = attackPower + Math.floor(Math.random() * 3) >= state.combat.strength;
+    if (escaped) {
+      state.progress += 1;
+      logEntry("Evasive Maneuver Alpha 3 whips the ship into a clean escape spiral. Very fancy flying.");
+      playSound("click");
+    } else {
+      logEntry("Alpha 3 almost works. Unfortunately, almost is not the same as actually.");
+    }
+  }
+
+  if (damage > 0) {
+    state.combat.integrity -= damage;
+    triggerBlast();
+    playSound("explosion");
+    battleStageEl.classList.add("fire-hit");
+  }
+
+  const enemyDefeated = state.combat.integrity <= 0;
+  if (enemyDefeated) {
+    if (foe === "pirates") updateResource("fuel", 4);
+    if (foe === "aliens") state.alienThreat = clampThreat(state.alienThreat - 2);
+    state.morale = clamp(state.morale + 2);
+    logEntry(`The ${foe === "aliens" ? "huntship" : "corsair"} comes apart in a very satisfying flash, which really improves morale.`);
+    state.combat = null;
+    state.combatBonus = 0;
+    evaluateOutcome();
+    if (!state.gameOver) finalizeTurn();
+    return;
+  }
+
+  if (!escaped) {
+    const hit = Math.max(1, state.combat.strength - guard - Math.floor(state.defense / 2));
+    state.hull = clamp(state.hull - hit);
+    state.morale = clamp(state.morale - 2);
+    if (foe === "pirates") updateResource("food", -1);
+    triggerBlast();
+    playSound("explosion");
+    logEntry(`Enemy return fire rattles the ship for ${hit} hull damage. Nobody loves that.`);
+  }
+
+  state.combat.round += 1;
+  state.combat.roundsRemaining -= 1;
+  state.combatBonus = 0;
+
+  if (state.combat.roundsRemaining <= 0) {
+    logEntry("The enemy breaks off after the exchange, leaving sparks, smoke, and several new opinions behind.");
+    state.combat = null;
+    evaluateOutcome();
+    if (!state.gameOver) finalizeTurn();
+    return;
+  }
+
+  combatSummaryEl.textContent = `${state.combat.name} still on your tail. Combat round ${state.combat.round}.`;
+  render();
+}
+
+function enterStationPhase() {
+  campaign.missionsCompleted += 1;
+  campaign.rank = getRank(campaign.missionsCompleted);
+  syncCrew();
+  const reward = state.mission.reward || {};
+
+  if (reward.oxygen && reward.oxygen > 0) campaign.upgrades.oxygenBonus += reward.oxygen;
+  if (reward.hull && reward.hull > 0) campaign.upgrades.hullBonus += reward.hull;
+  if (reward.defense && reward.defense > 0) campaign.upgrades.defenseBonus += reward.defense;
+  if (reward.intel && reward.intel > 0) campaign.upgrades.intelBonus += reward.intel;
+  if (reward.morale && reward.morale > 0) logEntry(`Command commendation raises crew confidence by ${reward.morale}. The crew stands taller by at least half an inch.`);
+  if (reward.food && reward.food < 0) logEntry(`Relief cargo emptied stores by ${Math.abs(reward.food)} before refit. Apparently saving people uses snacks.`);
+  if (reward.signal && reward.signal < 0) campaign.upgrades.scanBonus += 1;
+
+  if (campaign.missionsCompleted === 2) {
+    const named = window.prompt("Your crew wants to rename the ship. What do you call her?", campaign.shipName);
+    if (named && named.trim()) campaign.shipName = named.trim();
+  }
+
+  if (campaign.missionsCompleted >= CAMPAIGN_TARGET) {
+    state.gameOver = true;
+    state.won = true;
+    state.status = "Captain";
+    setEncounter("Victory", "outpost", `${campaign.shipName} finishes the 10-mission campaign`);
+    logEntry(`Campaign complete: ${campaign.shipName} has served through 10 missions. You retire as Captain, probably with a very good story.`);
+    playSound("win");
+    return;
+  }
+
+  campaign.stationPhase = true;
+  campaign.missionChoices = pickMissionChoices(campaign.missionsCompleted);
+  campaign.upgradeChoices = pickUpgradeChoices(campaign.missionsCompleted);
+  state.stationPhase = true;
+}
+
+function evaluateOutcome() {
+  const failures = [];
+  if (state.oxygen <= 0) failures.push("the ship ran out of breathable air");
+  if (state.food <= 0) failures.push("the crew exhausted its food stores");
+  if (state.fuel <= 0) failures.push("the engines went cold");
+  if (state.hull <= 0) failures.push("the hull failed under pressure");
+  if (state.morale <= 0) failures.push("the crew lost the will to continue");
+
+  if (failures.length > 0) {
+    state.gameOver = true;
+    state.won = false;
+    state.status = "Lost";
+    logEntry(`Mission over on day ${state.day}: ${failures[0]}. It was a brave run and a wildly eventful one.`);
+    return;
+  }
+
+  if (state.progress >= state.targetProgress) {
+    state.progress = state.targetProgress;
+    state.won = true;
+    state.status = "Docked";
+    setEncounter(state.mission.destination, "outpost", `${state.mission.destination} opens its docking gates`);
+    logEntry(`Day ${state.day}: ${campaign.shipName} reaches ${state.mission.destination}. Mission complete. The docking crew looks impressed.`);
+    playSound("win");
+    enterStationPhase();
+  }
+}
+
+function finalizeTurn() {
+  evaluateOutcome();
+  if (state.gameOver || state.stationPhase) return;
+  state.day += 1;
+  chooseSector();
+  state.intel = Math.max(0, state.intel - 1);
+  state.defense = Math.max(0, state.defense - 1);
+  state.signal = Math.max(0, state.signal - 1);
+  state.status = state.aliensActive ? "Pressing On" : "Cruising";
+  logEntry(`Day ${state.day}: Progress ${state.progress}/${state.targetProgress}, Fuel ${state.fuel}, Oxygen ${state.oxygen}, Food ${state.food}, Hull ${state.hull}.`);
+}
+
+function takeTurn(action) {
+  if (state.gameOver || state.combat || state.stationPhase) return;
+  applyAction(action);
+  applyUpkeep();
+  evaluateOutcome();
+  if (state.gameOver || state.stationPhase) {
+    render();
+    return;
+  }
+  triggerEvent();
+  evaluateOutcome();
+  if (!state.combat && !state.gameOver && !state.stationPhase) finalizeTurn();
+  render();
+}
+
+function launchMission(missionId) {
+  const mission = campaign.missionChoices.find((choice) => choice.id === missionId) || missionTemplates[0];
+  campaign.currentMission = mission;
+  campaign.stationPhase = false;
+  state = createMissionState(campaign, mission);
+  setEncounter("Departure Lane", "calm", `${mission.destination} route is clear`);
+  render();
+}
+
+function applyUpgrade(upgradeId) {
+  const upgrade = campaign.upgradeChoices.find((choice) => choice.id === upgradeId);
+  if (!upgrade) return;
+  campaign.upgradeLevels[upgradeId] = (campaign.upgradeLevels[upgradeId] || 0) + 1;
+  upgrade.apply(campaign);
+  campaign.upgradeChoices = [];
+  render();
+}
+
+function renderStation() {
+  stationPanelEl.classList.toggle("hidden", !campaign.stationPhase);
+  if (!campaign.stationPhase) return;
+
+  stationTitleEl.textContent = `${state.mission.destination} Way Station`;
+  stationCopyEl.textContent = `Mission ${campaign.missionsCompleted} complete. Refit ${campaign.shipName}, choose one upgrade, and select the next contract.`;
+  refitDisplayEl.textContent = "Fuel, oxygen, food, and hull restored for departure";
+  promotionDisplayEl.textContent = nextPromotionText(campaign.missionsCompleted);
+  namingDisplayEl.textContent = campaign.missionsCompleted < 2 ? "Ship naming after mission 2" : `Ship registry: ${campaign.shipName}`;
+
+  upgradeListEl.innerHTML = "";
+  campaign.upgradeChoices.forEach((upgrade) => {
+    const nextLevel = (campaign.upgradeLevels[upgrade.id] || 0) + 1;
+    const item = document.createElement("article");
+    item.className = "station-option";
+    item.innerHTML = `<span class="label">Upgrade</span><strong>${upgrade.title} Mk ${nextLevel}</strong><p>${upgrade.description}</p><button data-upgrade="${upgrade.id}">Install Upgrade</button>`;
+    upgradeListEl.appendChild(item);
+  });
+
+  missionListEl.innerHTML = "";
+  campaign.missionChoices.forEach((mission) => {
+    const item = document.createElement("article");
+    item.className = "station-option";
+    item.innerHTML = `<span class="label">Contract</span><strong>${mission.title}</strong><p>${mission.briefing} Destination: ${mission.destination}. ${mission.targetProgress} jumps.</p><button data-mission="${mission.id}" ${campaign.upgradeChoices.length ? "disabled" : ""}>Accept Mission</button>`;
+    missionListEl.appendChild(item);
+  });
+
+  upgradeListEl.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => applyUpgrade(button.dataset.upgrade));
+  });
+  missionListEl.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => launchMission(button.dataset.mission));
+  });
+}
+
+function render() {
+  const progressPercent = (state.progress / state.targetProgress) * 100;
+  const shipPercent = 12 + (progressPercent * 0.68);
+
+  dayEl.textContent = state.day;
+  hullEl.textContent = `${state.hull}%`;
+  moraleEl.textContent = `${state.morale}%`;
+  statusEl.textContent = state.status;
+  laneDisplayEl.textContent = `${state.lane.charAt(0).toUpperCase()}${state.lane.slice(1)} Lane`;
+  threatDisplayEl.textContent = getThreatLabel();
+  threatNoteEl.textContent = state.aliensActive ? `Alien pressure ${state.alienThreat}/10` : "No active contact";
+  distanceDisplayEl.textContent = `${state.progress} / ${state.targetProgress} jumps`;
+  progressFillEl.style.width = `${progressPercent}%`;
+  progressEndLabelEl.textContent = state.mission.destination;
+  sectorDisplayEl.textContent = state.sector;
+  shipEl.style.left = `${shipPercent}%`;
+
+  fuelValueEl.textContent = state.fuel;
+  oxygenValueEl.textContent = state.oxygen;
+  foodValueEl.textContent = state.food;
+  fuelBarEl.style.width = `${state.fuel}%`;
+  oxygenBarEl.style.width = `${state.oxygen}%`;
+  foodBarEl.style.width = `${state.food}%`;
+  fuelStateEl.textContent = describeResource("fuel", state.fuel);
+  oxygenStateEl.textContent = describeResource("oxygen", state.oxygen);
+  foodStateEl.textContent = describeResource("food", state.food);
+  fuelBurnEl.textContent = `-${state.upkeep.fuel} base`;
+  oxygenBurnEl.textContent = `-${state.upkeep.oxygen} base`;
+  foodBurnEl.textContent = `-${state.upkeep.food} base`;
+
+  goalDisplayEl.textContent = `${state.mission.title}: reach ${state.mission.destination} in ${state.targetProgress} jumps`;
+  signalDisplayEl.textContent = getSignalLabel();
+  defenseDisplayEl.textContent = String(state.defense);
+  intelDisplayEl.textContent = String(state.intel);
+  hazardDisplayEl.textContent = state.lastHazard;
+  encounterDisplayEl.textContent = state.encounter;
+  document.querySelector("#crew-display").textContent = campaign.crew.join(", ");
+  crewMoodDisplayEl.textContent = `Science ${campaign.relationships.science} | Helm ${campaign.relationships.helm} | Weapons ${campaign.relationships.weapons}`;
+  modeNoteEl.textContent = modes[state.mode].description;
+  shipNameDisplayEl.textContent = campaign.shipName;
+  rankDisplayEl.textContent = campaign.rank;
+  campaignDisplayEl.textContent = `${campaign.missionsCompleted} cleared / ${CAMPAIGN_TARGET}`;
+  narrationToggleEl.textContent = narrationEnabled ? "Narration On" : "Narration Off";
+  laneButtons.forEach((button) => {
+    button.classList.toggle("active", button.dataset.lane === state.lane);
+  });
+
+  const shipClasses = ["ship"];
+  if ((campaign.upgradeLevels.armor_belts || 0) > 0) shipClasses.push("upgrade-armor");
+  if ((campaign.upgradeLevels.oracle_array || 0) > 0) shipClasses.push("upgrade-sensors");
+  if ((campaign.upgradeLevels.bigger_tanks || 0) > 0) shipClasses.push("upgrade-engines");
+  if ((campaign.upgradeLevels.filter_array || 0) > 0 || (campaign.upgradeLevels.hydro_vault || 0) > 0) shipClasses.push("upgrade-hab");
+  shipEl.className = shipClasses.join(" ");
+
+  logEl.innerHTML = "";
+  state.log.forEach((entry) => {
+    const item = document.createElement("li");
+    item.textContent = entry;
+    logEl.appendChild(item);
+  });
+
+  modeButtons.forEach((button) => {
+    button.classList.toggle("active", button.dataset.mode === campaign.mode);
+    button.disabled = !!state.combat || campaign.missionsCompleted > 0;
+  });
+
+  actionButtons.forEach((button) => {
+    button.disabled = state.gameOver || !!state.combat || campaign.stationPhase;
+  });
+  document.querySelector("#science-action").classList.toggle("hidden", !campaign.crew.includes("Science Officer"));
+  document.querySelector("#weapons-action").classList.toggle("hidden", !campaign.crew.includes("Weapons Officer"));
+  battleModalEl.classList.toggle("hidden", !state.combat);
+  if (state.combat) {
+    const alienFight = state.combat.type === "aliens";
+    battleTitleEl.textContent = state.combat.name;
+    battleRoundEl.textContent = `Round ${state.combat.round}`;
+    battleEnemyHealthEl.textContent = `Enemy Integrity ${Math.max(0, state.combat.integrity)}`;
+    const enemyEl = document.querySelector("#battle-enemy");
+    enemyEl.className = `battle-enemy ${state.combat.type} variant-${state.combat.variant}`;
+    document.querySelector("#combat-label-1").textContent = alienFight ? "Quantum Torpedoes" : "Burst Torpedoes";
+    document.querySelector("#combat-copy-1").textContent = alienFight ? "Heavy strike to crack a huntship fast." : "Big impact against pirate armor plates.";
+    document.querySelector("#combat-label-2").textContent = alienFight ? "Wide Spray Laser" : "Scatter Beam Sweep";
+    document.querySelector("#combat-copy-2").textContent = alienFight ? "Reliable beam curtain against darting alien ships." : "Fast sweep that clips pirate skiffs and drones.";
+    document.querySelector("#combat-label-3").textContent = alienFight ? "Defense Pattern Delta" : "Brace Battery Screen";
+    document.querySelector("#combat-copy-3").textContent = alienFight ? "Rotate shields for the alien counterstrike." : "Tighten screens against pirate cannon fire.";
+    document.querySelector("#combat-label-4").textContent = alienFight ? "Evasive Alpha 3" : "Drop Attack Dive";
+    document.querySelector("#combat-copy-4").textContent = alienFight ? "Snap into a fast escape vector." : "Dive below pirate guns and steal position.";
+    targetButtons.forEach((button) => {
+      button.classList.toggle("active", button.dataset.target === state.combat.target);
+    });
+  }
+  combatButtons.forEach((button) => {
+    button.disabled = state.gameOver || !state.combat;
+  });
+
+  restartBtn.hidden = !state.gameOver;
+  const gameOverPanel = document.querySelector("#game-over-panel");
+  const gameOverTitle = document.querySelector("#game-over-title");
+  const gameOverCopy = document.querySelector("#game-over-copy");
+  gameOverPanel.classList.toggle("hidden", !state.gameOver);
+  if (state.gameOver) {
+    gameOverTitle.textContent = state.won ? (campaign.missionsCompleted >= CAMPAIGN_TARGET ? "Captain!" : "Mission Complete!") : "Game Over";
+    gameOverCopy.textContent = state.won
+      ? `${campaign.shipName} lights up the sky in style. ${campaign.rank} status: ${campaign.rank}.`
+      : `${campaign.shipName} gave it everything. Reset and launch again.`;
+  }
+  renderUniverseMap();
+  renderStation();
+}
+
+function resetCampaign(mode) {
+  campaign = createCampaign(mode);
+  syncCrew();
+  campaign.currentMission = missionTemplates[0];
+  state = createMissionState(campaign, campaign.currentMission);
+  campaign.rank = getRank(campaign.missionsCompleted);
+  setEncounter("Departure Lane", "calm", `${state.mission.destination} route is clear`);
+  render();
+}
+
+modeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (campaign.missionsCompleted > 0) return;
+    resetCampaign(button.dataset.mode);
+  });
+});
+
+actionButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    playSound(button.dataset.action === "scan" ? "scan" : "click");
+    takeTurn(button.dataset.action);
+  });
+});
+
+combatButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    resolveCombat(button.dataset.combat);
+    render();
+  });
+});
+
+laneButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    state.lane = button.dataset.lane;
+    if (state.lane === "left") adjustRelationship("science", 1);
+    if (state.lane === "center") adjustRelationship("helm", 1);
+    if (state.lane === "right") adjustRelationship("weapons", 1);
+    narrate(`Steering adjusted to ${button.dataset.lane} lane.`);
+    render();
+  });
+});
+
+targetButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!state.combat) return;
+    state.combat.target = button.dataset.target;
+    render();
+  });
+});
+
+narrationToggleEl.addEventListener("click", () => {
+  narrationEnabled = !narrationEnabled;
+  narrate(narrationEnabled ? "Narration online." : "Narration offline.");
+  render();
+});
+
+restartBtn.addEventListener("click", () => {
+  resetCampaign(campaign.mode);
+});
+
+document.querySelector("#game-over-restart").addEventListener("click", () => {
+  resetCampaign(campaign.mode);
+});
+
+resetCampaign("easy");
+  </script>
+</body>
+</html>
